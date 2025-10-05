@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptParteAccidente" pageWidth="555" pageHeight="802" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9596afe8-35f4-4d21-ae93-1103cd8d435f">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="153"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 2_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 3_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 4">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 4_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 4_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 4_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="ds_AgenteResponsable" uuid="c08a85e7-37f9-44cc-bf54-e1749ee23652">
+		<parameter name="pi_codigoSiniestro" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[select acc.codigo_usuario || ' - '  ||acc.usuario_estado agente_responsable,
+acc.identificacion
+  from pa_t_acciones_siniestro acc
+ where acc.fk_siniestro = $P{pi_codigoSiniestro}
+   and acc.es_activo = 'S']]>
+		</queryString>
+		<field name="AGENTE_RESPONSABLE" class="java.lang.String"/>
+		<field name="IDENTIFICACION" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="ds_Archivos" uuid="fac56a76-c2dc-43e1-a0e1-25da24e7f443">
+		<parameter name="pi_codigo_siniestro" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[select s.valor tipo_archivo, arc.nombre descripcion_archivo
+  from pa_t_archivos arc, pa_t_supertipos s
+ where arc.fk_siniestro = $P{pi_codigo_siniestro}
+   and arc.es_activo = 'S'
+   and s.secuencial = arc.fk_tipo_documento]]>
+		</queryString>
+		<field name="TIPO_ARCHIVO" class="java.lang.String"/>
+		<field name="DESCRIPCION_ARCHIVO" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="ds_FechaCierre" uuid="2cf74e73-e37f-43e0-950a-f11d82825542">
+		<parameter name="pi_codigo_siniestro" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[select acc.fecha_estado
+  from pa_t_acciones_siniestro acc
+ where acc.fk_siniestro = $P{pi_codigo_siniestro}
+   and acc.fk_codigo_estado = 50
+   and acc.es_activo = 'S']]>
+		</queryString>
+		<field name="FECHA_ESTADO" class="java.sql.Timestamp"/>
+	</subDataset>
+	<subDataset name="ds_permitido" uuid="0ab15e04-ffbd-4af1-861d-65639e7a9d8e">
+		<parameter name="ps_terminal" class="java.lang.String">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<parameter name="ps_host" class="java.lang.String">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[select nvl(MAX('S'), 'N') autorizado
+from (select P.VALOR,  NVL((select 'S' from pa_t_equipos e
+                    where e.es_activo = 'S' and e.ip || ';' ||e.nombre_equipo  = $P{ps_terminal}|| ';' || $P{ps_host}), 'N') existe
+          from pa_t_parametros p  where p.nemonico = 'CHECK_TERMINAL') t
+ where (t.valor || ';' || existe) NOT IN ('S;N')]]>
+		</queryString>
+		<field name="AUTORIZADO" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="ds_tipoSiniestro" uuid="93c67f6e-05e2-4a8a-8016-9666c2e349db">
+		<parameter name="pi_siniestro" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[select '- '||s.valor tipo_siniestro
+  from pa_t_siniestros_tipo st, pa_t_supertipos s
+ where s.secuencial = st.fk_tipo_siniestro
+   and st.es_activo = 'S' and st.fk_siniestro = $P{pi_siniestro}]]>
+		</queryString>
+		<field name="TIPO_SINIESTRO" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="psSecuencial" class="java.lang.Integer"/>
+	<parameter name="psEmpresa" class="java.lang.String"/>
+	<parameter name="psUsuario" class="java.lang.String"/>
+	<parameter name="psTerminal" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["C:\\Users\\Windows 8.1\\Documents\\NetBeansProjects\\ATM\\partesAccidente\\web\\resources\\reportes\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="psHost" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select t.*,
+       (select x.valor
+          from pa_t_supertipos x
+         where x.secuencial = t.referencia_hechos) desc_referencia_hechos,
+       (SELECT contenido
+          FROM Pa_t_Archivos
+         where fk_siniestro = t.secuencial and fk_tipo_documento = 5
+           and es_activo = 'S') archivo,
+       (select nvl(count(*), 0)
+          from pa_t_victimas vic
+         where vic.fk_siniestro = t.secuencial
+           and vic.fk_tipo_participante = 175
+           and vic.es_activo = 'S') cont_conductor,
+       (select  nvl(count(*), 0)
+          from pa_t_victimas vic
+         where vic.fk_siniestro = t.secuencial
+           and vic.fk_tipo_participante = 176
+           and vic.es_activo = 'S') cont_acompaniante,
+       (select  nvl(count(*), 0)
+          from pa_t_victimas vic
+         where vic.fk_siniestro = t.secuencial
+           and vic.fk_tipo_participante = 177
+           and vic.es_activo = 'S') cont_peaton,
+(select o.iniciales from pa_t_oficiales o, pa_t_oficiales_siniestro os
+  where o.secuencial = os.codigo_oficial and os.es_activo = 'S' and  os.codigo_siniestro = $P{psSecuencial}) ultimo_oficial
+  from pa_t_siniestros t
+ where t.secuencial = $P{psSecuencial}
+and 'X' = (select 'X'  from (select P.VALOR,
+               NVL((select 'S' from pa_t_equipos e
+                    where e.es_activo = 'S' and e.ip || ';' ||e.nombre_equipo  = $P{psTerminal} || ';' || $P{psHost}), 'N') existe
+          from pa_t_parametros p  where p.nemonico = 'CHECK_TERMINAL') t
+ where (t.valor || ';' || existe) NOT IN ('S;N'))]]>
+	</queryString>
+	<field name="SECUENCIAL" class="java.math.BigDecimal"/>
+	<field name="CODIGO_SINIESTRO" class="java.lang.String"/>
+	<field name="FECHA_OCURRENCIA" class="java.sql.Timestamp"/>
+	<field name="HORA_OCURRENCIA" class="java.lang.String"/>
+	<field name="LATITUD" class="java.lang.String"/>
+	<field name="LONGITUD" class="java.lang.String"/>
+	<field name="NUMERO_FALLECIDOS" class="java.math.BigDecimal"/>
+	<field name="NUMERO_LESIONADOS" class="java.math.BigDecimal"/>
+	<field name="AGENTE_RESPONSABLE" class="java.lang.String"/>
+	<field name="OFICIAL_RESPONSABLE" class="java.math.BigDecimal"/>
+	<field name="CODIGO_AUTORIDAD" class="java.math.BigDecimal"/>
+	<field name="CODIGO_CAUSA" class="java.math.BigDecimal"/>
+	<field name="DIRECCION" class="java.lang.String"/>
+	<field name="CODIGO_PARROQUIA" class="java.lang.String"/>
+	<field name="CODIGO_DISTRITO" class="java.lang.String"/>
+	<field name="CODIGO_CIRCUITO" class="java.lang.String"/>
+	<field name="CODIGO_CANTON" class="java.lang.String"/>
+	<field name="CODIGO_PROVINCIA" class="java.lang.String"/>
+	<field name="CODIGO_ZONA" class="java.math.BigDecimal"/>
+	<field name="FECHA_LEVANTAMIENTO" class="java.sql.Timestamp"/>
+	<field name="DIA_SEMANA" class="java.lang.String"/>
+	<field name="EXISTE_DANIO_MATERIAL" class="java.lang.String"/>
+	<field name="NUMERO_AUTOMOTORES" class="java.math.BigDecimal"/>
+	<field name="GRADO_SEVERIDAD" class="java.math.BigDecimal"/>
+	<field name="REFERENCIA_HECHOS" class="java.lang.String"/>
+	<field name="CODIGO_ESTADO" class="java.math.BigDecimal"/>
+	<field name="ES_ACTIVO" class="java.lang.String"/>
+	<field name="FECHA_ING" class="java.sql.Timestamp"/>
+	<field name="USUARIO_ING" class="java.lang.String"/>
+	<field name="FECHA_MOD" class="java.sql.Timestamp"/>
+	<field name="USUARIO_MOD" class="java.lang.String"/>
+	<field name="CALLE_PRINCIPAL" class="java.lang.String"/>
+	<field name="CALLE_SECUNDARIA" class="java.lang.String"/>
+	<field name="FECHA_AVISO_CENTRAL" class="java.sql.Timestamp"/>
+	<field name="OBSERVACION" class="java.lang.String"/>
+	<field name="ZONA_IMPACTO" class="java.lang.String"/>
+	<field name="CIRCUNSTANCIAS" class="java.lang.String"/>
+	<field name="CONSECUENCIAS" class="java.lang.String"/>
+	<field name="ADJUNTOS" class="java.lang.String"/>
+	<field name="DELEGACION" class="java.lang.String"/>
+	<field name="ENLACE" class="java.lang.String"/>
+	<field name="DESC_REFERENCIA_HECHOS" class="java.lang.String"/>
+	<field name="ARCHIVO" class="java.io.InputStream"/>
+	<field name="CONT_CONDUCTOR" class="java.math.BigDecimal"/>
+	<field name="CONT_ACOMPANIANTE" class="java.math.BigDecimal"/>
+	<field name="CONT_PEATON" class="java.math.BigDecimal"/>
+	<field name="ULTIMO_OFICIAL" class="java.lang.String"/>
+	<variable name="vsAutorizado" class="java.lang.String"/>
+	<background>
+		<band height="802" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="9e3fd67a-f1b2-4592-9ae3-736103061c67" mode="Transparent" x="0" y="0" width="555" height="802" forecolor="#CCCCCC">
+					<printWhenExpression><![CDATA[$F{CODIGO_ESTADO}.intValue() == 48]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="Left" markup="none">
+					<font size="96"/>
+				</textElement>
+				<text><![CDATA[BORRADOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="31c86981-04d4-496f-87e7-5e5bad68e96d" mode="Opaque" x="1" y="0" width="555" height="802" forecolor="#CCCCCC" backcolor="#FFFFFF">
+					<printWhenExpression><![CDATA[$F{CODIGO_SINIESTRO} == null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font size="54"/>
+				</textElement>
+				<text><![CDATA[NO ESTÁ AUTORIZADO PARA VISUALIZAR EL REPORTE]]></text>
+			</staticText>
+		</band>
+	</background>
+	<title>
+		<band height="97">
+			<printWhenExpression><![CDATA[$F{CODIGO_SINIESTRO} != null]]></printWhenExpression>
+			<subreport>
+				<reportElement uuid="a3270e1f-0349-406a-8c5d-528ca92838e0" x="0" y="0" width="555" height="97"/>
+				<subreportParameter name="psTerminal">
+					<subreportParameterExpression><![CDATA[$P{psTerminal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="psUsuario">
+					<subreportParameterExpression><![CDATA[$P{psUsuario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="psEmpresa">
+					<subreportParameterExpression><![CDATA[$P{psEmpresa}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rptCabecera.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement uuid="05fd108f-1827-48c8-a43e-7f1fe933852b" mode="Transparent" x="170" y="82" width="63" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[No. ]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="612dfb73-d68e-4d03-8eb6-07168167fb8a" mode="Transparent" x="235" y="82" width="171" height="15"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CODIGO_SINIESTRO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="7fb91c6d-170f-4090-b857-9cce906657b3" x="160" y="52" width="246" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[EMPRESA PÚBLICA MUNICIPAL DE GUAYAQUIL EP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="82de5ebd-0b99-45ca-a714-8d96ba90240d" x="160" y="67" width="246" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[PARTE POR ACCIDENTE DE TRÁNSITO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="e7d33f1a-e373-4b24-98c8-7832c2f6ee6f" mode="Transparent" x="427" y="0" width="83" height="14"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Oficial de revisión: ]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9b4651c3-a777-4354-a562-dbf8050eb233" x="510" y="0" width="44" height="14"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ULTIMO_OFICIAL}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="30">
+			<staticText>
+				<reportElement uuid="aeb855f2-934b-4cbb-8803-90f96c5d8ddd" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="0" width="100" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo Accidente:]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement uuid="c7eaf94e-d006-4324-91a5-cf32d962cc44" key="table 5" x="100" y="0" width="454" height="30"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="ds_tipoSiniestro" uuid="568578f9-2cdd-40fd-beb9-09e87e4c38c6">
+						<datasetParameter name="pi_siniestro">
+							<datasetParameterExpression><![CDATA[$P{psSecuencial}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="455" uuid="248d8350-bda5-4e2a-a1d3-c5a6a558c0db">
+						<jr:detailCell height="15" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="4d8a3ba4-1b2c-4931-a23a-6c5f507c2064" positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="455" height="15" isPrintWhenDetailOverflows="true"/>
+								<textElement verticalAlignment="Top">
+									<font size="10"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TIPO_SINIESTRO}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<staticText>
+				<reportElement uuid="de4f1f08-b8c5-4d89-a9a0-30882c74bd61" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="100" y="0" width="455" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+		</band>
+		<band height="40">
+			<staticText>
+				<reportElement uuid="2d9a85ab-2daa-4ee8-b8f1-ba96b4a370e6" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="0" width="100" height="40" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Consecuencias:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="38a57366-c621-4b09-974e-363fb6e5e74c" style="table_TD" positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="100" y="0" width="455" height="40" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CONSECUENCIAS}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="120">
+			<staticText>
+				<reportElement uuid="9d568302-42f4-47b2-b540-d1b83f0e4a3a" style="table_TD" mode="Transparent" x="0" y="0" width="100" height="30"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Lugar:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement uuid="d09670cc-f2f3-415b-8464-fcd8035df2d7" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="100" y="30" width="91" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FECHA_OCURRENCIA}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="HH:mm" isBlankWhenNull="true">
+				<reportElement uuid="a78df301-f413-4e9c-9512-39e140803ff1" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="191" y="30" width="93" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{HORA_OCURRENCIA}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="d19ae0e0-ac55-40f4-baeb-68659a1f0764" style="table_TD" mode="Transparent" x="284" y="0" width="100" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ubicación GPS:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="e295c401-0e19-44dc-a8d8-ae89ba2544ae" style="table_TD" positionType="Float" mode="Transparent" x="384" y="0" width="90" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LATITUD}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="53821295-4daf-47d7-a30c-09c357ac6d05" style="table_TD" positionType="Float" mode="Transparent" x="474" y="0" width="81" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{LONGITUD}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="2cfb4277-9271-42da-8817-41232614e650" style="table_TD" positionType="Float" mode="Transparent" x="100" y="0" width="184" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{DIRECCION}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="e15a6f38-7658-469b-b2ef-c990ab09953f" style="table_TD" positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="284" y="30" width="100" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha Aviso Central:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="dfd0da8c-ce2c-4462-955d-8024ce36da2a" style="table_TD" mode="Transparent" x="284" y="60" width="100" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Delegación:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="243e3589-353a-4d82-893b-a5597c9345e6" style="table_TD" mode="Transparent" x="284" y="90" width="100" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Agente que intervino:]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement uuid="8c9b59c4-ff98-4dac-b6fa-3d88ad436a01" key="table 1" style="table_TD" stretchType="RelativeToBandHeight" mode="Transparent" x="384" y="90" width="171" height="30"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="ds_AgenteResponsable" uuid="d801c1a1-10c2-4dd7-bc86-7196bbfa31dc">
+						<datasetParameter name="pi_codigoSiniestro">
+							<datasetParameterExpression><![CDATA[$P{psSecuencial}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="171" uuid="19520b2b-6b64-4e7a-8bdc-de6db84bfbc7">
+						<jr:detailCell style="table 1_TD" height="30" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="a60d14e9-634b-456a-94d5-d0a2035c7eb1" style="table_TD" positionType="Float" x="0" y="0" width="171" height="30" isPrintWhenDetailOverflows="true"/>
+								<textElement textAlignment="Left" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{AGENTE_RESPONSABLE}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="7242686b-0cda-45a9-acd7-544609f1f3e7" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="100" y="90" width="184" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{DESC_REFERENCIA_HECHOS}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm" isBlankWhenNull="true">
+				<reportElement uuid="118788bf-632b-4cb2-8677-c0ce6e7708ba" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="384" y="30" width="171" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FECHA_AVISO_CENTRAL}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="cc9ccbb3-9af7-4b30-8da6-34086183a12e" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="384" y="60" width="171" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{DELEGACION}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9385e18a-01d8-4a02-8607-d9360169b541" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="100" y="60" width="184" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ENLACE}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="062ea7ef-c68b-4c0b-b09c-c5f284a9efa5" style="table_TD" mode="Transparent" x="0" y="60" width="100" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Enlace:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="07a0e87a-ee1c-4e61-9716-6a459ffcc415" style="table_TD" mode="Transparent" x="0" y="30" width="100" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha y Hora del Accidente:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="5906b784-0a3e-4db3-b769-8e4e7d4ea3bb" style="table_TD" mode="Transparent" x="0" y="90" width="100" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Referencia de Hechos:]]></text>
+			</staticText>
+		</band>
+		<band height="60">
+			<staticText>
+				<reportElement uuid="74a03f61-0d4a-4980-becf-d33ce7959c8e" style="table_TD" mode="Transparent" x="0" y="0" width="284" height="30"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[BREVE RELACIÓN: CONDUCTOR, VEHÍCULO Y VÍA]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement uuid="aafe35a3-c986-4605-95af-63a29cada742" key="table" style="table_TD" mode="Transparent" x="284" y="0" width="271" height="30"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="ds_FechaCierre" uuid="2a3d85cd-da46-43ac-a38d-d300e8f903d5">
+						<datasetParameter name="pi_codigo_siniestro">
+							<datasetParameterExpression><![CDATA[$P{psSecuencial}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="271" uuid="41b0e066-bf2d-4c34-a336-ef5004308397">
+						<jr:detailCell height="30" rowSpan="1">
+							<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm" isBlankWhenNull="true">
+								<reportElement uuid="d908d6fb-eca2-46cc-b14d-728318d4e311" style="table_TD" positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="116" y="0" width="155" height="30" isPrintWhenDetailOverflows="true"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="10"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{FECHA_ESTADO}]]></textFieldExpression>
+							</textField>
+							<staticText>
+								<reportElement uuid="e5ec061e-552a-45a1-be1e-b55cd9df0468" style="table_TD" x="0" y="0" width="116" height="30"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="10" isBold="true"/>
+								</textElement>
+								<text><![CDATA[PARTE FINALIZADO]]></text>
+							</staticText>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<subreport>
+				<reportElement uuid="484ef316-65b6-4f3b-b59b-dc6f7a4cd4ac" stretchType="RelativeToTallestObject" x="0" y="30" width="555" height="30"/>
+				<subreportParameter name="psSecuencial">
+					<subreportParameterExpression><![CDATA[$P{psSecuencial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rptConductor.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement uuid="f55d45f6-73d3-4151-b303-52cbdcfb2c6e" style="table_TD" mode="Transparent" x="0" y="30" width="555" height="30">
+					<printWhenExpression><![CDATA[$F{CONT_CONDUCTOR}.intValue() == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[NO SE REGISTRAN CONDUCTORES]]></text>
+			</staticText>
+		</band>
+		<band height="44">
+			<subreport>
+				<reportElement uuid="09cf9aa7-8fc4-4239-abf7-9e4b81c4e199" stretchType="RelativeToTallestObject" x="0" y="14" width="555" height="30">
+					<property name="name" value="&quot;acompaniante&quot;"/>
+				</reportElement>
+				<subreportParameter name="psSecuencial">
+					<subreportParameterExpression><![CDATA[$P{psSecuencial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rptAcompaniante.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement uuid="26149b0d-4e0f-444b-aedf-c6f435cf13a0" style="table_TD" mode="Transparent" x="0" y="0" width="555" height="14"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[BREVE RELACIÓN: ACOMPAÑANTES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="234d135b-4034-469b-a478-da0e4825442a" style="table_TD" mode="Transparent" x="0" y="14" width="555" height="30">
+					<printWhenExpression><![CDATA[$F{CONT_ACOMPANIANTE}.intValue() == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[NO SE REGISTRAN ACOMPAÑANTES]]></text>
+			</staticText>
+		</band>
+		<band height="44">
+			<subreport>
+				<reportElement uuid="9be73e59-e094-40c7-815b-22164d903cf8" stretchType="RelativeToTallestObject" x="0" y="14" width="555" height="30"/>
+				<subreportParameter name="psSecuencial">
+					<subreportParameterExpression><![CDATA[$P{psSecuencial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rptPeaton.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement uuid="631c1c27-d983-40b1-8987-e12de73efefa" style="table_TD" mode="Transparent" x="0" y="0" width="555" height="14"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[BREVE RELACIÓN: DE PEATÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="e5a91732-2df1-4ab4-88ce-4bf938964007" style="table_TD" mode="Transparent" x="0" y="14" width="555" height="30">
+					<printWhenExpression><![CDATA[$F{CONT_PEATON}.intValue() == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[NO SE REGISTRAN PEATONES]]></text>
+			</staticText>
+		</band>
+		<band height="45">
+			<staticText>
+				<reportElement uuid="b20ed892-5d74-4345-a2a1-1818c0b016ad" style="table_TD" mode="Transparent" x="0" y="0" width="555" height="15"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CIRCUNSTANCIAS:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="597852f6-f8e0-45c3-9a8b-3a02f0983d60" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="15" width="555" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CIRCUNSTANCIAS}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="30">
+			<subreport isUsingCache="false">
+				<reportElement uuid="123d1d5a-aa62-4dfd-9594-7beb262eb8b1" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="556" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true"/>
+				<subreportParameter name="siniestro">
+					<subreportParameterExpression><![CDATA[$P{psSecuencial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rptLesionados.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="30">
+			<subreport>
+				<reportElement uuid="f9a499b5-4ef7-40fc-bede-778846552120" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="556" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true"/>
+				<subreportParameter name="siniestro">
+					<subreportParameterExpression><![CDATA[$P{psSecuencial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rptAprehendidos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="31">
+			<subreport>
+				<reportElement uuid="b9d8c2f5-1c52-499f-9654-d2f2d8cf2c65" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="556" height="31" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true"/>
+				<subreportParameter name="siniestro">
+					<subreportParameterExpression><![CDATA[$P{psSecuencial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "rptRetenidos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="45">
+			<staticText>
+				<reportElement uuid="100fda5f-d042-4a66-81eb-1dddeb910523" style="table_TD" mode="Transparent" x="0" y="0" width="555" height="15"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DOCUMENTOS ADJUNTOS:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f10e4207-942d-4730-9f0b-6f8ffd879bc7" x="1" y="16" width="553" height="27"/>
+				<textElement/>
+				<text><![CDATA[La imagen se adjunta en el anexo del presente parte.]]></text>
+			</staticText>
+		</band>
+		<band height="130">
+			<staticText>
+				<reportElement uuid="e48da294-6b4f-4967-a9cd-f2d1a28191bd" style="table_TD" mode="Transparent" x="0" y="0" width="555" height="15"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OBSERVACIONES:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="a34bcd6f-4bba-4051-8804-83f3fb0afc28" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="15" width="555" height="55" isPrintWhenDetailOverflows="true"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{OBSERVACION}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="80">
+			<staticText>
+				<reportElement uuid="38b16cbf-0c03-416b-8dd5-7417ff29e573" style="table_TD" mode="Transparent" x="0" y="22" width="555" height="15"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ZONA DE IMPACTO:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="8b23f7e7-ab83-4461-9ec8-e7929a6469dc" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="37" width="555" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ZONA_IMPACTO}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="88" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{CODIGO_SINIESTRO} != null]]></printWhenExpression>
+			<staticText>
+				<reportElement uuid="8a0aa3c5-a060-4ede-b910-0607ae4557c3" mode="Transparent" x="0" y="0" width="555" height="15"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Particular que comunico a usted para los fines de ley.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="1c9adf37-e20a-44d1-8a0e-a361dbcf3bdf" mode="Transparent" x="0" y="14" width="555" height="15"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Agente que intervino:]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="201980e2-25d5-41ff-a81f-58edc61a33be" mode="Transparent" x="1" y="63" width="176" height="1"/>
+			</line>
+			<componentElement>
+				<reportElement uuid="a4e4d4c6-87cc-4b13-b5bf-4cd73e2eb39f" key="table 2" mode="Transparent" x="1" y="64" width="283" height="20"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="ds_AgenteResponsable" uuid="739c37e4-ad73-48f4-bc25-015f4fad2006">
+						<datasetParameter name="pi_codigoSiniestro">
+							<datasetParameterExpression><![CDATA[$P{psSecuencial}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="359" uuid="14076a0c-9c69-4f43-8580-625074e888c9">
+						<jr:detailCell height="39" rowSpan="1">
+							<staticText>
+								<reportElement uuid="db46c74a-c566-40d3-a637-d0a8ab6220da" x="0" y="0" width="38" height="20"/>
+								<textElement verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Agente]]></text>
+							</staticText>
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="61d28131-63e7-4679-a2c8-885ba737ccdc" positionType="Float" stretchType="RelativeToBandHeight" x="38" y="0" width="321" height="20" isPrintWhenDetailOverflows="true"/>
+								<textElement verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{AGENTE_RESPONSABLE}]]></textFieldExpression>
+							</textField>
+							<staticText>
+								<reportElement uuid="efff340b-c534-4207-8180-16f798d143f2" x="0" y="19" width="38" height="20"/>
+								<textElement verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[CI]]></text>
+							</staticText>
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="eee0469b-8f33-4ae0-8244-22bac1207a45" positionType="Float" stretchType="RelativeToBandHeight" x="38" y="19" width="321" height="20" isPrintWhenDetailOverflows="true"/>
+								<textElement verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{IDENTIFICACION}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<textField>
+				<reportElement uuid="496e8092-7924-43e7-bd9b-548f7b5c39df" x="524" y="69" width="22" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="79f00dfc-42b2-4153-8c28-261642db5ed4" x="474" y="69" width="51" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PÁGINA #]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

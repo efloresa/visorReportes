@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptCabecera" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="caa6136e-3adf-4ae9-b242-d46a9ebfdde1">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="psEmpresa" class="java.lang.String"/>
+	<parameter name="psUsuario" class="java.lang.String"/>
+	<parameter name="psTerminal" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT E.ID_EMPRESA,E.DESCRIPCION DESC_EMPRESA, L.LOGO_MENU LOGO,
+       O.DESCRIPCION DESC_OFICINA, S.DESCRIPCION DESC_SERVIDOR
+FROM GE_EMPRESAS E,
+     GE_LOGOS_EMPRESA L,
+     AM_USUARIOS_EMPRESAS UE,
+     GE_OFICINAS O,
+     GE_PARAMETROS_GENERALES PG,
+     AM_SERVIDORES S
+WHERE L.ID_EMPRESA = E.ID_EMPRESA
+  AND E.ID_EMPRESA = '01'
+  AND UE.ID_EMPRESA = E.ID_EMPRESA
+    AND UE.ID_USUARIO = $P{psUsuario}
+  AND O.ID_OFICINA = UE.ID_OFICINA
+  AND PG.EMPRESA = E.ID_EMPRESA
+  AND S.ID_SERVIDOR = PG.ID_SERVIDOR]]>
+	</queryString>
+	<field name="ID_EMPRESA" class="java.lang.String"/>
+	<field name="DESC_EMPRESA" class="java.lang.String"/>
+	<field name="LOGO" class="java.io.InputStream"/>
+	<field name="DESC_OFICINA" class="java.lang.String"/>
+	<field name="DESC_SERVIDOR" class="java.lang.String"/>
+	<title>
+		<band height="89" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="457" y="45" width="96" height="15" isPrintWhenDetailOverflows="true" uuid="f9e4d486-96b0-4b17-99dc-f44c9b1d0501"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{DESC_OFICINA}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="414" y="31" width="43" height="15" uuid="1ba29d56-d686-4af4-b38d-c99e112eba72"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[Usuario:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="457" y="59" width="96" height="15" isPrintWhenDetailOverflows="true" uuid="e002396b-0078-45c5-879b-b163c5de7fb9"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{DESC_SERVIDOR}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="414" y="73" width="43" height="15" uuid="e06407af-1cc2-4a70-b694-813e8ad2a819"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="414" y="45" width="43" height="15" uuid="030f8dc2-d45d-41b6-b7cd-669656f30dea"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[Oficina:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="414" y="59" width="43" height="15" uuid="5c9cbec0-6594-4c58-8ffa-522a2cd153f2"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[Servidor:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="457" y="31" width="96" height="15" isPrintWhenDetailOverflows="true" uuid="ddfac04d-9f1e-4e9a-92ae-10fb98710e94"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{psUsuario}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="457" y="73" width="96" height="15" isPrintWhenDetailOverflows="true" uuid="c6d18ad8-a1a2-4ce0-8dec-b6adfa946a7b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="0" y="0" width="143" height="65" uuid="97ee07cf-dda9-41ed-b43b-01095d9ea2f6"/>
+				<imageExpression><![CDATA[$F{LOGO}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+</jasperReport>

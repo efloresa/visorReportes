@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptAcompaniante" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="e78ab8d7-6ec4-4d06-aa98-0238cb80f31c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Table Dataset 1" uuid="b5f2854f-2127-44ea-99b5-863df1d39093"/>
+	<parameter name="psSecuencial" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select (vic.nombres || ' '|| vic.p_apellido || ' '|| vic.s_apellido) nombres,
+       vic.numero_identificacion,
+       (select x.valor
+          from pa_t_supertipos x
+         where x.secuencial = vic.fk_condicion_24h) fk_condicion_24h,
+       trunc(vic.edad) edad,
+       DECODE(vic.sospecha_alcohol, 'S', 'SI', 'N', 'NO') SOSPECHA_ALCOHOL,
+       DECODE(vic.aprehendido, 'S', 'SI', 'N', 'NO') APREHENDIDO,
+       (select x.descripcion
+          from pa_v_marcas x
+         where x.codigo = veh.fk_marca) fk_marca,
+       (select x.descripcion
+          from pa_v_modelos x
+         where x.codigo = veh.fk_modelo and x.marca = veh.fk_marca) fk_modelo,
+       (select x.descripcion
+          from pa_v_datos_dominios x
+         where x.codigo = veh.fk_servicio and x.id_dato = 'SERVIC') fk_servicio,
+       (select x.descripcion
+          from pa_v_datos_dominios x
+         where x.codigo = veh.fk_tipo and x.id_dato = 'TIPO') fk_tipo,
+       decode(veh.placa,'NA','NO VEH.',veh.placa) placa,
+       nvl(vic.ENTREVISTA,'SIN ENTREVISTA') entrevista,
+       veh.danio_vehiculo,
+       DECODE(veh.calle_carretera,
+              'P',
+              upper(s.calle_principal),
+              'S',
+              upper(s.calle_secundaria),
+              '') calle_carretera,
+       veh.sentido_circulacion,
+       veh.carril,
+       vic.tipo_licencia,
+       vic.origen_licencia,
+decode(veh.retenido , 'S', 'SI', 'N', 'NO') retenido,
+       (select x.valor
+          from pa_t_supertipos x
+         where x.secuencial = vic.fk_tipo_participante) fk_tipo_participante,
+descripcion_lesion
+  from pa_t_vehiculos veh, pa_t_victimas vic, pa_t_siniestros s
+ where vic.fk_vehiculo = veh.secuencial
+   and veh.fk_siniestro = vic.fk_siniestro
+   and veh.fk_siniestro = $P{psSecuencial}
+   and vic.fk_tipo_participante = 176
+   and veh.es_activo = vic.es_activo
+   and s.secuencial = veh.fk_siniestro
+   and vic.es_activo = 'S']]>
+	</queryString>
+	<field name="NOMBRES" class="java.lang.String"/>
+	<field name="NUMERO_IDENTIFICACION" class="java.lang.String"/>
+	<field name="FK_CONDICION_24H" class="java.lang.String"/>
+	<field name="EDAD" class="java.math.BigDecimal"/>
+	<field name="SOSPECHA_ALCOHOL" class="java.lang.String"/>
+	<field name="APREHENDIDO" class="java.lang.String"/>
+	<field name="FK_MARCA" class="java.lang.String"/>
+	<field name="FK_MODELO" class="java.lang.String"/>
+	<field name="FK_SERVICIO" class="java.lang.String"/>
+	<field name="FK_TIPO" class="java.lang.String"/>
+	<field name="PLACA" class="java.lang.String"/>
+	<field name="ENTREVISTA" class="java.lang.String"/>
+	<field name="DANIO_VEHICULO" class="java.lang.String"/>
+	<field name="CALLE_CARRETERA" class="java.lang.String"/>
+	<field name="SENTIDO_CIRCULACION" class="java.lang.String"/>
+	<field name="CARRIL" class="java.lang.String"/>
+	<field name="TIPO_LICENCIA" class="java.lang.String"/>
+	<field name="ORIGEN_LICENCIA" class="java.lang.String"/>
+	<field name="RETENIDO" class="java.lang.String"/>
+	<field name="FK_TIPO_PARTICIPANTE" class="java.lang.String"/>
+	<field name="DESCRIPCION_LESION" class="java.lang.String"/>
+	<variable name="varDescripcion" class="java.lang.String">
+		<variableExpression><![CDATA[$F{FK_CONDICION_24H}.equals("LESIONADO") ? "Pericias Médicas" :
+$F{FK_CONDICION_24H}.equals("FALLECIDO") ? "Descripción" : ""]]></variableExpression>
+	</variable>
+	<detail>
+		<band height="80">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="1b6de571-7fa9-4ab3-893a-eea33d350b21" style="table_TD" positionType="Float" mode="Transparent" x="430" y="0" width="72" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SOSPECHA_ALCOHOL}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="c5397041-90e4-4a05-9895-6237ad1b4167" style="table_TD" mode="Transparent" x="430" y="30" width="72" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Aliento a Alcohol]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="36a4a851-e9b8-4677-bb87-c31f1dae6914" style="table_TD" positionType="Float" mode="Transparent" x="326" y="0" width="73" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FK_CONDICION_24H}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="bb450ab8-6674-4269-9b8b-f556be1a4a36" style="table_TD" mode="Transparent" x="326" y="30" width="73" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[E. Físico]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="31196ecd-5bc8-4fc8-a95a-8b1c325cb5e3" style="table_TD" mode="Transparent" x="502" y="30" width="53" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Aprehendido]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="0bb34e3f-c241-4a90-b0b7-efb813a198cd" style="table_TD" positionType="Float" mode="Transparent" x="237" y="0" width="89" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NUMERO_IDENTIFICACION}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="5ad81141-7387-4ce5-852d-c95eb5e263a4" style="table_TD" positionType="Float" mode="Transparent" x="399" y="0" width="31" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{EDAD}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="9375022a-ca8a-40b3-9d0e-37747b4b3aa1" style="table_TD" mode="Transparent" x="147" y="30" width="90" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[T. Persona]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="b6e03e19-f0dd-491c-8f43-117803235b72" style="table_TD" positionType="Float" mode="Transparent" x="147" y="0" width="90" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FK_TIPO_PARTICIPANTE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="54f1ca77-b470-4446-bc6a-4eb25ac9b84b" style="table_TD" positionType="Float" mode="Transparent" x="0" y="0" width="147" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NOMBRES}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="57c8bb91-552e-4000-8460-ceb7ae533f3f" style="table_TD" positionType="Float" mode="Transparent" x="502" y="0" width="53" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{APREHENDIDO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="272712aa-a462-4451-b437-967720ba73e9" style="table_TD" mode="Transparent" x="237" y="30" width="89" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cédula]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="52f6bf96-1f5b-494c-b033-9c2ab77d570e" style="table_TD" mode="Transparent" x="399" y="30" width="31" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Edad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="dbe01756-b1a6-46d1-9175-33784607af94" style="table_TD" mode="Transparent" x="0" y="30" width="147" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombres y Apellidos]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="8ecea3b7-6ca0-4b5a-91fd-5be0be08be3c" style="table_TD" positionType="Float" mode="Transparent" x="147" y="50" width="66" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FK_TIPO}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="3464b77b-0262-4b46-81e0-80c39191ac57" style="table_TD" positionType="Float" mode="Transparent" x="293" y="50" width="56" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PLACA}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="5a8d14eb-d356-4eab-99cd-866dc9f6735d" style="table_TD" positionType="Float" mode="Transparent" x="430" y="50" width="125" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FK_SERVICIO}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="4276b37f-55e0-4d24-83e3-3d5e44aa03e3" style="table_TD" positionType="Float" mode="Transparent" x="213" y="50" width="80" height="30" isPrintWhenDetailOverflows="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FK_MARCA}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="d5b83f25-d6ce-429c-a5aa-0e54089ce3a0" style="table_TD" mode="Transparent" x="0" y="50" width="147" height="30"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Vehículo: Tipo y Placa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a2617a62-30bd-4a14-a764-6f9eca7c5bd9" style="table_TD" mode="Transparent" x="349" y="50" width="81" height="30"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Servicio]]></text>
+			</staticText>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[!$F{FK_CONDICION_24H}.equals("FALLECIDO")]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="e4cc9183-0aff-4c6c-8129-f567681ba592" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="20" width="555" height="30" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[!$F{FK_CONDICION_24H}.equals("FALLECIDO")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ENTREVISTA}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="3834a369-e679-4f9c-a65f-b9a2100e45bf" style="table_TD" mode="Transparent" x="0" y="0" width="555" height="20">
+					<printWhenExpression><![CDATA[!$F{FK_CONDICION_24H}.equals("FALLECIDO")]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Entrevista]]></text>
+			</staticText>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{FK_CONDICION_24H}.equals("LESIONADO") ||
+$F{FK_CONDICION_24H}.equals("FALLECIDO")]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="dafb6112-4646-48cb-90cf-fc804c41e193" style="table_TD" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="20" width="555" height="30" isPrintWhenDetailOverflows="true">
+					<printWhenExpression><![CDATA[$F{FK_CONDICION_24H}.equals("LESIONADO") ||
+$F{FK_CONDICION_24H}.equals("FALLECIDO")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{DESCRIPCION_LESION}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="03116ad2-1cf0-4bd1-a5de-3202ddfaa301" style="table_TD" x="0" y="0" width="555" height="20"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{varDescripcion}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
